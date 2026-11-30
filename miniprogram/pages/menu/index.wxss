@@ -1,0 +1,495 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(160rpx + env(safe-area-inset-bottom));
+  background: #FDFBF7;
+}
+
+/* ---------------- 顶部主视觉 ---------------- */
+.hero {
+  position: relative;
+  padding-bottom: 40rpx;
+  overflow: hidden;
+}
+
+.hero-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-mask {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(160deg, rgba(28, 18, 12, 0.72) 0%, rgba(28, 18, 12, 0.5) 42%, rgba(40, 26, 18, 0.62) 100%);
+}
+
+.hero-top {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12rpx 190rpx 0 36rpx;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-mark {
+  width: 84rpx;
+  height: 84rpx;
+  line-height: 80rpx;
+  text-align: center;
+  border: 1rpx solid rgba(247, 232, 200, 0.55);
+  border-radius: 50%;
+  color: #F7E8C8;
+  font-size: 40rpx;
+  font-family: "Songti SC", "STSong", serif;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.brand-text {
+  margin-left: 20rpx;
+}
+
+.brand-name {
+  font-size: 44rpx;
+  color: #FFFFFF;
+  letter-spacing: 6rpx;
+  font-family: "Songti SC", "STSong", serif;
+  font-weight: 600;
+}
+
+.brand-slogan {
+  margin-top: 6rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.72);
+  letter-spacing: 2rpx;
+}
+
+.hero-foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-top: 26rpx;
+  padding: 0 36rpx;
+}
+
+.table-chip {
+  display: flex;
+  align-items: baseline;
+  padding: 10rpx 22rpx;
+  border-radius: 40rpx;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1rpx solid rgba(255, 255, 255, 0.28);
+}
+
+.table-chip-num {
+  font-size: 34rpx;
+  color: #FFF8EC;
+  font-weight: 600;
+  margin-right: 4rpx;
+}
+
+.table-chip-label {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-meta {
+  position: relative;
+  margin-top: 52rpx;
+  padding: 0 36rpx;
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 1rpx;
+}
+
+.sep {
+  margin: 0 10rpx;
+  opacity: 0.6;
+}
+
+.hero-line {
+  position: relative;
+  margin-left: auto;
+  font-size: 22rpx;
+  color: rgba(247, 232, 200, 0.85);
+  letter-spacing: 3rpx;
+}
+
+/* ---------------- 搜索 / 分类 ---------------- */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #FDFBF7;
+  padding: 20rpx 0 0;
+  box-shadow: 0 10rpx 20rpx -16rpx rgba(60, 42, 26, 0.28);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  height: 76rpx;
+  margin: 0 36rpx;
+  padding: 0 24rpx;
+  border-radius: 38rpx;
+  background: #F3EDE4;
+}
+
+.search-icon {
+  position: relative;
+  width: 22rpx;
+  height: 22rpx;
+  border: 3rpx solid #B5ABA0;
+  border-radius: 50%;
+  margin-right: 18rpx;
+  flex: none;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  right: -8rpx;
+  bottom: -7rpx;
+  width: 3rpx;
+  height: 12rpx;
+  background: #B5ABA0;
+  border-radius: 2rpx;
+  transform: rotate(-45deg);
+}
+
+.search-input {
+  flex: 1;
+  height: 76rpx;
+  font-size: 26rpx;
+  color: #1E1A16;
+}
+
+.search-ph {
+  color: #ADA398;
+  font-size: 26rpx;
+}
+
+.search-clear {
+  width: 40rpx;
+  height: 40rpx;
+  line-height: 34rpx;
+  text-align: center;
+  border-radius: 50%;
+  background: #DCD3C7;
+  color: #FFFFFF;
+  font-size: 30rpx;
+}
+
+.tabs {
+  margin-top: 16rpx;
+  white-space: nowrap;
+  padding: 0 26rpx;
+}
+
+.tab {
+  display: inline-block;
+  position: relative;
+  padding: 16rpx 22rpx 22rpx;
+  font-size: 28rpx;
+  color: #6E6559;
+}
+
+.tab--on {
+  color: #A32E1C;
+  font-weight: 600;
+}
+
+.tab--on::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 8rpx;
+  width: 40rpx;
+  height: 4rpx;
+  margin-left: -20rpx;
+  border-radius: 2rpx;
+  background: #A32E1C;
+}
+
+/* ---------------- 列表 ---------------- */
+.list {
+  padding: 0 36rpx;
+}
+
+.group-head {
+  display: flex;
+  align-items: baseline;
+  padding: 36rpx 0 8rpx;
+}
+
+.group-bar {
+  width: 6rpx;
+  height: 24rpx;
+  margin-right: 12rpx;
+  border-radius: 3rpx;
+  background: #B98A45;
+}
+
+.group-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1E1A16;
+  letter-spacing: 2rpx;
+}
+
+.group-count {
+  margin-left: 10rpx;
+  font-size: 22rpx;
+  color: #ADA398;
+}
+
+.dish {
+  display: flex;
+  padding: 26rpx 0;
+  border-bottom: 1rpx solid #F0EAE1;
+}
+
+.dish--hover {
+  opacity: 0.72;
+}
+
+.dish-media {
+  position: relative;
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 14rpx;
+  overflow: hidden;
+  flex: none;
+  background: #F3EDE4;
+}
+
+.dish-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.dish-img--ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 72rpx;
+  color: #CFC3B2;
+  background: linear-gradient(140deg, #F6F1E9 0%, #EDE4D7 100%);
+  font-family: "Songti SC", "STSong", serif;
+}
+
+.dish-badge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 4rpx 12rpx;
+  font-size: 20rpx;
+  color: #FFF6E6;
+  background: rgba(28, 18, 12, 0.62);
+  border-bottom-right-radius: 12rpx;
+  letter-spacing: 1rpx;
+}
+
+.dish-info {
+  flex: 1;
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.dish-name {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E1A16;
+  letter-spacing: 1rpx;
+}
+
+.dish-desc {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  line-height: 34rpx;
+  color: #8A8177;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.dish-foot {
+  margin-top: auto;
+  padding-top: 12rpx;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.dish-price {
+  display: flex;
+  align-items: baseline;
+  color: #A32E1C;
+}
+
+.dish-price-cur {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.dish-price-num {
+  font-size: 36rpx;
+  font-weight: 600;
+  font-family: "DIN Alternate", "Helvetica Neue", sans-serif;
+}
+
+.dish-price-unit {
+  font-size: 20rpx;
+  color: #A9745F;
+  margin-left: 4rpx;
+}
+
+.dish-flags {
+  display: flex;
+  align-items: center;
+}
+
+.flag {
+  padding: 2rpx 10rpx;
+  margin-left: 8rpx;
+  border-radius: 6rpx;
+  font-size: 20rpx;
+  line-height: 30rpx;
+  color: #B0563E;
+  background: rgba(163, 46, 28, 0.07);
+}
+
+.flag--gold {
+  color: #8A6220;
+  background: rgba(185, 138, 69, 0.14);
+}
+
+.foot-note {
+  padding: 48rpx 0 24rpx;
+  text-align: center;
+  font-size: 21rpx;
+  color: #B9B0A5;
+  letter-spacing: 1rpx;
+}
+
+/* ---------------- 骨架屏 / 空态 ---------------- */
+.skeleton {
+  padding-top: 30rpx;
+}
+
+.sk-row {
+  display: flex;
+  padding: 26rpx 0;
+}
+
+.sk-img {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 14rpx;
+  background: #F1EBE2;
+}
+
+.sk-lines {
+  flex: 1;
+  margin-left: 24rpx;
+  padding-top: 12rpx;
+}
+
+.sk-line {
+  height: 24rpx;
+  border-radius: 12rpx;
+  background: #F1EBE2;
+  margin-bottom: 18rpx;
+}
+
+.sk-line--w60 { width: 60%; }
+.sk-line--w90 { width: 90%; }
+.sk-line--w30 { width: 30%; }
+
+.empty {
+  padding: 140rpx 0;
+  text-align: center;
+  color: #9A9086;
+  font-size: 26rpx;
+}
+
+.empty-icon {
+  font-size: 60rpx;
+  color: #D6CCBF;
+  margin-bottom: 16rpx;
+}
+
+.empty-reset {
+  display: inline-block;
+  margin-top: 28rpx;
+  padding: 12rpx 32rpx;
+  border-radius: 32rpx;
+  font-size: 24rpx;
+  color: #A32E1C;
+  border: 1rpx solid rgba(163, 46, 28, 0.35);
+}
+
+/* ---------------- 底部条 ---------------- */
+.bottom-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  padding: 18rpx 36rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(253, 251, 247, 0.97);
+  border-top: 1rpx solid #EFE8DE;
+}
+
+.bottom-left {
+  flex: 1;
+  min-width: 0;
+}
+
+.bottom-count {
+  font-size: 26rpx;
+  color: #1E1A16;
+  font-weight: 600;
+}
+
+.bottom-sub {
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #A79D92;
+}
+
+.bottom-btn {
+  width: 260rpx;
+  height: 80rpx;
+  line-height: 80rpx;
+  padding: 0;
+  margin: 0;
+  border-radius: 40rpx;
+  font-size: 27rpx;
+  color: #FFF6E9;
+  background: #A32E1C;
+  letter-spacing: 2rpx;
+}
+
+.bottom-btn::after {
+  border: none;
+}
+
+.bottom-btn--hover {
+  opacity: 0.86;
+}

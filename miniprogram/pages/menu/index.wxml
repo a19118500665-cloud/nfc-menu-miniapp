@@ -1,0 +1,149 @@
+<view class="page">
+
+  <!-- 顶部主视觉 -->
+  <view class="hero" style="padding-top:{{statusBarHeight + 24}}px">
+    <image class="hero-img" src="/assets/hero.jpg" mode="aspectFill" />
+    <view class="hero-mask"></view>
+
+    <view class="hero-top">
+      <view class="brand" bindtap="onTapBrand">
+        <view class="brand-mark">{{shop.short}}</view>
+        <view class="brand-text">
+          <view class="brand-name">{{shop.name}}</view>
+          <view class="brand-slogan">{{shop.slogan}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="hero-meta">
+      <text>{{shop.district}}</text>
+      <text class="sep">·</text>
+      <text>{{shop.hours}}</text>
+    </view>
+
+    <view class="hero-foot">
+      <view class="table-chip" wx:if="{{tableNo}}">
+        <text class="table-chip-num">{{tableNo}}</text>
+        <text class="table-chip-label">号桌</text>
+      </view>
+      <view class="hero-line" wx:if="{{total > 0}}">今日供应 {{total}} 道</view>
+    </view>
+  </view>
+
+  <!-- 搜索 + 分类 -->
+  <view class="toolbar js-toolbar">
+    <view class="search">
+      <view class="search-icon"></view>
+      <input
+        class="search-input"
+        value="{{keyword}}"
+        placeholder="搜索菜名，如 虾饺、例汤"
+        placeholder-class="search-ph"
+        confirm-type="search"
+        bindinput="onSearchInput"
+      />
+      <view class="search-clear" wx:if="{{keyword}}" catchtap="clearSearch">×</view>
+    </view>
+
+    <scroll-view
+      class="tabs"
+      scroll-x
+      enhanced
+      show-scrollbar="{{false}}"
+      scroll-with-animation
+      scroll-into-view="tab-{{activeCat}}"
+    >
+      <view
+        wx:for="{{cats}}"
+        wx:key="_id"
+        id="tab-{{item._id}}"
+        class="tab {{activeCat === item._id ? 'tab--on' : ''}}"
+        data-id="{{item._id}}"
+        bindtap="tapCat"
+      >{{item.name}}</view>
+    </scroll-view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="list">
+    <view class="skeleton" wx:if="{{loading && total === 0}}">
+      <view class="sk-row" wx:for="{{[1,2,3,4]}}" wx:key="*this">
+        <view class="sk-img"></view>
+        <view class="sk-lines">
+          <view class="sk-line sk-line--w60"></view>
+          <view class="sk-line sk-line--w90"></view>
+          <view class="sk-line sk-line--w30"></view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:elif="{{isEmpty}}">
+      <view class="empty-icon">◌</view>
+      <view>没有找到「{{keyword}}」相关的菜</view>
+      <view class="empty-reset" bindtap="clearSearch" wx:if="{{keyword}}">看看全部菜单</view>
+    </view>
+
+    <block wx:else>
+      <view
+        class="group js-group"
+        wx:for="{{groups}}"
+        wx:key="_id"
+        wx:for-item="g"
+        id="g-{{g._id}}"
+      >
+        <view class="group-head">
+          <view class="group-bar"></view>
+          <text class="group-title">{{g.name}}</text>
+          <text class="group-count">{{g.count}}</text>
+        </view>
+
+        <view
+          class="dish"
+          wx:for="{{g.dishes}}"
+          wx:key="_id"
+          wx:for-item="d"
+          hover-class="dish--hover"
+          data-id="{{d._id}}"
+          bindtap="goDish"
+        >
+          <view class="dish-media">
+            <image wx:if="{{d.img}}" class="dish-img" src="{{d.img}}" mode="aspectFill" lazy-load />
+            <view wx:else class="dish-img dish-img--ph">{{d.initial}}</view>
+            <view class="dish-badge" wx:if="{{d.tags && d.tags.length}}">{{d.tags[0]}}</view>
+          </view>
+
+          <view class="dish-info">
+            <view class="dish-name">{{d.name}}</view>
+            <view class="dish-desc">{{d.desc}}</view>
+            <view class="dish-foot">
+              <view class="dish-price">
+                <text class="dish-price-cur">¥</text>
+                <text class="dish-price-num">{{d.priceText}}</text>
+                <text class="dish-price-unit" wx:if="{{d.unit}}">/{{d.unit}}</text>
+              </view>
+              <view class="dish-flags">
+                <text class="flag" wx:if="{{d.spicy > 0}}">{{d.spicyText}}</text>
+                <text class="flag flag--gold" wx:if="{{d.recommend}}">推荐</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="foot-note">
+        <block wx:if="{{source === 'cloud'}}">菜单数据已连接云端 · 商家可实时更新</block>
+        <block wx:else>当前为示例菜单 · 未连接云端数据</block>
+      </view>
+    </block>
+  </view>
+
+  <!-- 底部条 -->
+  <view class="bottom-bar">
+    <view class="bottom-left" bindtap="callShop">
+      <view class="bottom-count">共 {{total}} 道菜</view>
+      <view class="bottom-sub">{{shop.phone}}</view>
+    </view>
+    <button class="bottom-btn" open-type="share" hover-class="bottom-btn--hover">分享给同桌</button>
+  </view>
+
+</view>

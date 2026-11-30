@@ -1,0 +1,18 @@
+{
+  "pages": [
+    "pages/menu/index",
+    "pages/dish/index",
+    "pages/admin/index",
+    "pages/admin/edit"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#FDFBF7",
+    "navigationBarTitleText": "菜单",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#FDFBF7"
+  },
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "sitemapLocation": "sitemap.json"
+}

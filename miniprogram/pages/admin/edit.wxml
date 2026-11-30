@@ -1,0 +1,85 @@
+<view class="page">
+
+  <view class="card">
+    <view class="field">
+      <text class="label">菜品图片</text>
+      <view class="uploader">
+        <view class="thumb-wrap" wx:if="{{form.img}}">
+          <image class="thumb" src="{{form.img}}" mode="aspectFill" bindtap="chooseImage" />
+          <view class="thumb-del" catchtap="clearImage">×</view>
+        </view>
+        <view class="thumb thumb--empty" wx:else bindtap="chooseImage">
+          <text class="thumb-plus">＋</text>
+          <text class="thumb-tip">上传图片</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="field field--row">
+      <text class="label">菜名</text>
+      <input class="input" value="{{form.name}}" data-key="name" bindinput="onField" placeholder="如 虾饺皇" placeholder-class="ph" maxlength="20" />
+    </view>
+
+    <view class="field field--row">
+      <text class="label">分类</text>
+      <picker class="picker" range="{{catNames}}" value="{{catIndex}}" bindchange="onCatChange">
+        <view class="picker-value">{{catNames[catIndex] || '请选择'}} <text class="arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="field field--row">
+      <text class="label">价格</text>
+      <view class="price-wrap">
+        <text class="price-cur">¥</text>
+        <input class="input input--price" type="digit" value="{{form.price}}" data-key="price" bindinput="onField" placeholder="0" placeholder-class="ph" />
+      </view>
+    </view>
+
+    <view class="field field--row">
+      <text class="label">单位</text>
+      <input class="input" value="{{form.unit}}" data-key="unit" bindinput="onField" placeholder="例 / 半只 / 杯" placeholder-class="ph" maxlength="10" />
+    </view>
+
+    <view class="field">
+      <text class="label">介绍</text>
+      <textarea class="textarea" value="{{form.desc}}" data-key="desc" bindinput="onField" placeholder="一句话说清做法或口感，顾客最容易被打动" placeholder-class="ph" maxlength="60" auto-height />
+    </view>
+
+    <view class="field">
+      <text class="label">标签</text>
+      <input class="input" value="{{form.tagsText}}" data-key="tagsText" bindinput="onField" placeholder="招牌、现烤、四只（用顿号分隔，最多 3 个）" placeholder-class="ph" maxlength="30" />
+      <view class="hint">第一个标签会显示在菜品图片的左上角</view>
+    </view>
+
+    <view class="field field--row">
+      <text class="label">辣度</text>
+      <picker class="picker" range="{{spicyList}}" value="{{spicyIndex}}" bindchange="onSpicyChange">
+        <view class="picker-value">{{spicyList[spicyIndex]}} <text class="arrow">›</text></view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <text class="label">过敏原</text>
+      <input class="input" value="{{form.allergens}}" data-key="allergens" bindinput="onField" placeholder="如 含虾、蛋、麸质" placeholder-class="ph" maxlength="30" />
+    </view>
+
+    <view class="field field--row">
+      <text class="label">排序</text>
+      <input class="input" type="number" value="{{form.sort}}" data-key="sort" bindinput="onField" placeholder="数字越小越靠前" placeholder-class="ph" />
+    </view>
+
+    <view class="field field--row field--last">
+      <text class="label">推荐</text>
+      <switch checked="{{form.recommend}}" color="#A32E1C" bindchange="onRecommendChange" />
+    </view>
+
+    <view class="field field--row field--last">
+      <text class="label">上架</text>
+      <switch checked="{{form.onSale !== false}}" color="#A32E1C" bindchange="onSaleChange" />
+    </view>
+  </view>
+
+  <view class="submit {{saving ? 'submit--off' : ''}}" bindtap="save">{{isNew ? '创建菜品' : '保存修改'}}</view>
+  <view class="submit-tip">保存后顾客端刷新即可看到最新菜单</view>
+
+</view>

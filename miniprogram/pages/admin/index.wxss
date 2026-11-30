@@ -1,0 +1,278 @@
+.page {
+  min-height: 100vh;
+  padding-bottom: calc(200rpx + env(safe-area-inset-bottom));
+  background: #FDFBF7;
+}
+
+/* ---------- 未接云端提示 ---------- */
+.notice {
+  margin: 32rpx;
+  padding: 36rpx 32rpx;
+  border-radius: 20rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #EFE6D8;
+  box-shadow: 0 8rpx 24rpx -18rpx rgba(60, 42, 26, 0.5);
+}
+
+.notice-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #1E1A16;
+}
+
+.notice-body {
+  margin-top: 14rpx;
+  font-size: 25rpx;
+  line-height: 40rpx;
+  color: #6E6559;
+}
+
+.notice-steps {
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx dashed #EDE3D4;
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 16rpx;
+}
+
+.step-no {
+  width: 34rpx;
+  height: 34rpx;
+  line-height: 34rpx;
+  flex: none;
+  margin-right: 14rpx;
+  text-align: center;
+  border-radius: 50%;
+  font-size: 20rpx;
+  color: #8A6220;
+  background: rgba(185, 138, 69, 0.16);
+}
+
+.step-text {
+  flex: 1;
+  font-size: 24rpx;
+  line-height: 36rpx;
+  color: #3A342C;
+}
+
+.notice-foot {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #ADA398;
+}
+
+/* ---------- 登录 ---------- */
+.login {
+  padding: 140rpx 56rpx 0;
+  text-align: center;
+}
+
+.login-logo {
+  width: 120rpx;
+  height: 120rpx;
+  line-height: 116rpx;
+  margin: 0 auto;
+  border-radius: 50%;
+  font-size: 54rpx;
+  color: #A32E1C;
+  border: 1rpx solid rgba(163, 46, 28, 0.28);
+  font-family: "Songti SC", "STSong", serif;
+}
+
+.login-title {
+  margin-top: 28rpx;
+  font-size: 38rpx;
+  font-weight: 600;
+  letter-spacing: 4rpx;
+  color: #1E1A16;
+  font-family: "Songti SC", "STSong", serif;
+}
+
+.login-sub {
+  margin-top: 10rpx;
+  font-size: 23rpx;
+  color: #ADA398;
+}
+
+.login-input {
+  height: 96rpx;
+  margin-top: 56rpx;
+  padding: 0 32rpx;
+  border-radius: 48rpx;
+  background: #F3EDE4;
+  font-size: 30rpx;
+  text-align: center;
+  letter-spacing: 6rpx;
+}
+
+.login-ph {
+  font-size: 26rpx;
+  color: #B5ABA0;
+  letter-spacing: 1rpx;
+}
+
+.login-btn {
+  height: 92rpx;
+  line-height: 92rpx;
+  margin-top: 28rpx;
+  border-radius: 46rpx;
+  color: #FFF6E9;
+  background: #A32E1C;
+  font-size: 30rpx;
+  letter-spacing: 3rpx;
+}
+
+.login-tip {
+  margin-top: 30rpx;
+  font-size: 21rpx;
+  color: #B9B0A5;
+}
+
+/* ---------- 后台头部 ---------- */
+.head {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 32rpx;
+}
+
+.head-tabs {
+  display: flex;
+  flex: 1;
+}
+
+.head-tab {
+  margin-right: 28rpx;
+  padding: 8rpx 0;
+  font-size: 28rpx;
+  color: #8A8177;
+}
+
+.head-tab--on {
+  color: #A32E1C;
+  font-weight: 600;
+  border-bottom: 3rpx solid #A32E1C;
+}
+
+.head-out {
+  font-size: 24rpx;
+  color: #A79D92;
+  padding: 8rpx 18rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid #E6DCCE;
+}
+
+/* ---------- 列表 ---------- */
+.body {
+  padding: 0 32rpx;
+  color: #8A8177;
+  font-size: 26rpx;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 24rpx;
+  margin-bottom: 16rpx;
+  border-radius: 16rpx;
+  background: #FFFFFF;
+  border: 1rpx solid #F2EBE1;
+}
+
+.row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.row-name {
+  font-size: 29rpx;
+  color: #1E1A16;
+  font-weight: 500;
+}
+
+.row-sub {
+  margin-top: 8rpx;
+  font-size: 22rpx;
+  color: #A79D92;
+}
+
+.dot {
+  margin: 0 8rpx;
+}
+
+.row-switch {
+  transform: scale(0.8);
+  margin-right: 4rpx;
+}
+
+.row-del {
+  padding: 10rpx 18rpx;
+  font-size: 23rpx;
+  color: #A32E1C;
+  border-radius: 24rpx;
+  background: rgba(163, 46, 28, 0.07);
+}
+
+.tip {
+  margin: 20rpx 4rpx;
+  font-size: 21rpx;
+  line-height: 34rpx;
+  color: #B0A69A;
+}
+
+.seed {
+  margin-bottom: 20rpx;
+  padding: 26rpx;
+  border-radius: 16rpx;
+  font-size: 25rpx;
+  color: #8A6220;
+  background: rgba(185, 138, 69, 0.1);
+  border: 1rpx dashed rgba(185, 138, 69, 0.4);
+  text-align: center;
+}
+
+.cat-add {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.cat-input {
+  flex: 1;
+  height: 82rpx;
+  padding: 0 26rpx;
+  border-radius: 41rpx;
+  background: #F3EDE4;
+  font-size: 26rpx;
+}
+
+.cat-btn {
+  margin-left: 16rpx;
+  padding: 0 34rpx;
+  height: 82rpx;
+  line-height: 82rpx;
+  border-radius: 41rpx;
+  font-size: 26rpx;
+  color: #FFF6E9;
+  background: #A32E1C;
+}
+
+/* ---------- 悬浮按钮 ---------- */
+.fab {
+  position: fixed;
+  left: 50%;
+  bottom: calc(48rpx + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 0 56rpx;
+  height: 92rpx;
+  line-height: 92rpx;
+  border-radius: 46rpx;
+  font-size: 29rpx;
+  letter-spacing: 2rpx;
+  color: #FFF6E9;
+  background: #A32E1C;
+  box-shadow: 0 16rpx 32rpx -16rpx rgba(163, 46, 28, 0.7);
+}

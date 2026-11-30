@@ -1,0 +1,55 @@
+<view class="page" wx:if="{{dish}}">
+
+  <view class="media" bindtap="previewImage">
+    <image wx:if="{{dish.img}}" class="media-img" src="{{dish.img}}" mode="aspectFill" />
+    <view wx:else class="media-ph">{{dish.initial}}</view>
+    <view class="media-hint" wx:if="{{dish.img}}">点击看大图</view>
+  </view>
+
+  <view class="card">
+    <view class="name">{{dish.name}}</view>
+
+    <view class="tags" wx:if="{{dish.tagList.length}}">
+      <text class="tag" wx:for="{{dish.tagList}}" wx:key="*this">{{item}}</text>
+    </view>
+
+    <view class="price-row">
+      <view class="price">
+        <text class="price-cur">¥</text>
+        <text class="price-num">{{dish.priceText}}</text>
+        <text class="price-unit" wx:if="{{dish.unit}}">/{{dish.unit}}</text>
+      </view>
+      <view class="rec" wx:if="{{dish.recommend}}">店长推荐</view>
+    </view>
+
+    <view class="hairline"></view>
+
+    <view class="block" wx:if="{{dish.desc}}">
+      <view class="block-label">介绍</view>
+      <view class="block-text">{{dish.desc}}</view>
+    </view>
+
+    <view class="block">
+      <view class="block-label">口味</view>
+      <view class="block-text">{{dish.spicyText}}</view>
+    </view>
+
+    <view class="block" wx:if="{{dish.allergens}}">
+      <view class="block-label">过敏原</view>
+      <view class="block-text">{{dish.allergens}}</view>
+    </view>
+
+    <view class="tips">
+      图片仅供参考，以门店实际出品为准。如有忌口请提前告知服务员。
+    </view>
+  </view>
+
+  <view class="bottom">
+    <view class="bottom-ghost" bindtap="backToMenu">返回菜单</view>
+    <view class="bottom-main" bindtap="callShop">致电门店</view>
+  </view>
+
+</view>
+
+<view class="empty" wx:elif="{{loading}}">加载中…</view>
+<view class="empty" wx:else>菜品不存在或已下架</view>

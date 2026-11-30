@@ -1,0 +1,94 @@
+<view class="page">
+
+  <!-- 未配置云开发 -->
+  <view class="notice" wx:if="{{!cloudOn}}">
+    <view class="notice-title">还没连接云端数据库</view>
+    <view class="notice-body">
+      当前小程序使用内置示例菜单，可以正常浏览，但无法在线编辑。
+      按下面 3 步接通后，这里就能直接改菜名、价格、图片和上下架。
+    </view>
+    <view class="notice-steps">
+      <view class="step"><text class="step-no">1</text><text class="step-text">微信开发者工具 → 云开发 → 开通环境</text></view>
+      <view class="step"><text class="step-no">2</text><text class="step-text">把环境 ID 填进 miniprogram/config.js 的 cloudEnvId</text></view>
+      <view class="step"><text class="step-no">3</text><text class="step-text">右键 cloudfunctions 下的 menu、admin → 上传并部署</text></view>
+    </view>
+    <view class="notice-foot">详细步骤见仓库根目录 README.md</view>
+  </view>
+
+  <!-- 登录 -->
+  <view class="login" wx:elif="{{needPwd}}">
+    <view class="login-logo">{{shopShort}}</view>
+    <view class="login-title">商家后台</view>
+    <view class="login-sub">{{adminHint}}</view>
+    <input
+      class="login-input"
+      type="number"
+      password
+      value="{{pwd}}"
+      placeholder="请输入管理密码"
+      placeholder-class="login-ph"
+      bindinput="onPwdInput"
+      bindconfirm="login"
+    />
+    <view class="login-btn" bindtap="login">进入后台</view>
+    <view class="login-tip">密码在云函数环境变量 ADMIN_PASSWORD 中设置</view>
+  </view>
+
+  <!-- 后台主体 -->
+  <block wx:else>
+    <view class="head">
+      <view class="head-tabs">
+        <view class="head-tab {{tab === 'dish' ? 'head-tab--on' : ''}}" data-tab="dish" bindtap="switchTab">菜品 {{dishes.length}}</view>
+        <view class="head-tab {{tab === 'cat' ? 'head-tab--on' : ''}}" data-tab="cat" bindtap="switchTab">分类 {{cats.length}}</view>
+      </view>
+      <view class="head-out" bindtap="logout">退出</view>
+    </view>
+
+    <view class="body" wx:if="{{loading}}">读取中…</view>
+
+    <!-- 菜品列表 -->
+    <view class="body" wx:elif="{{tab === 'dish'}}">
+      <view class="seed" wx:if="{{emptyTip}}" bindtap="importSeed">
+        菜单还是空的，点这里一键导入 16 道示例菜
+      </view>
+
+      <view class="row" wx:for="{{dishes}}" wx:key="_id">
+        <view class="row-main" data-id="{{item._id}}" bindtap="editDish">
+          <view class="row-name">{{item.name}}</view>
+          <view class="row-sub">
+            <text>{{catsMap[item.catId] || '未分类'}}</text>
+            <text class="dot">·</text>
+            <text>¥{{item.price}}</text>
+            <text class="dot" wx:if="{{item.unit}}">·</text>
+            <text wx:if="{{item.unit}}">{{item.unit}}</text>
+          </view>
+        </view>
+        <switch class="row-switch" checked="{{item.onSale !== false}}" color="#A32E1C" data-id="{{item._id}}" bindchange="onSaleChange" />
+        <view class="row-del" data-id="{{item._id}}" data-name="{{item.name}}" catchtap="removeDish">删除</view>
+      </view>
+
+      <view class="tip">点菜名进入编辑；关闭开关即下架，顾客端立刻看不到。</view>
+    </view>
+
+    <!-- 分类管理 -->
+    <view class="body" wx:else>
+      <view class="cat-add">
+        <input class="cat-input" value="{{newCat}}" placeholder="新分类名称，如「午市套餐」" placeholder-class="login-ph" bindinput="onNewCat" />
+        <view class="cat-btn" bindtap="addCat">添加</view>
+      </view>
+
+      <view class="row" wx:for="{{cats}}" wx:key="_id">
+        <view class="row-main">
+          <view class="row-name">{{item.name}}</view>
+          <view class="row-sub">排序 {{item.sort}}</view>
+        </view>
+        <view class="row-del" data-id="{{item._id}}" data-name="{{item.name}}" catchtap="removeCat">删除</view>
+      </view>
+
+      <view class="tip">分类顺序按「排序」数字从小到大；删除分类不会删除菜品。</view>
+    </view>
+
+    <view class="fab" wx:if="{{tab === 'dish'}}" bindtap="addDish">＋ 新增菜品</view>
+  </block>
+
+</view>
